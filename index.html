@@ -5,39 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#10B981" />
   <title>Mercado Aberto — Compra Segura em Angola</title>
-  <script src="https://tailwindcss.com"></script>
-  <style>
-    body { -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  </style>
+  <link href="https://jsdelivr.net" rel="stylesheet">
 </head>
-<body class="bg-gray-50 text-gray-800 pb-28">
+<body class="bg-gray-50 text-gray-800 pb-28 select-none">
 
   <!-- Cabeçalho -->
-  <header class="bg-emerald-600 text-white sticky top-0 z-30 shadow-md">
+  <header class="bg-green-600 text-white sticky top-0 z-30 shadow-md">
     <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <div class="bg-white text-emerald-600 w-9 h-9 rounded-xl flex items-center justify-center font-bold shadow-sm text-lg">
+        <div class="bg-white text-green-600 w-9 h-9 rounded-xl flex items-center justify-center font-bold shadow-sm text-lg">
           🛡️
         </div>
         <div>
-          <h1 class="font-extrabold text-lg leading-tight tracking-tight">Mercado Aberto</h1>
-          <p class="text-[11px] text-emerald-100" id="status-horario">🟢 Entregas Ativas (08h–19h)</p>
+          <h1 class="font-extrabold text-lg leading-tight">Mercado Aberto</h1>
+          <p class="text-xs text-green-100" id="status-horario">🟢 Entregas Ativas (08h–19h)</p>
         </div>
       </div>
-      <span class="bg-emerald-700 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-emerald-500">
+      <span class="bg-green-700 text-xs font-semibold px-2.5 py-1 rounded-full border border-green-500">
         📍 <span id="zona-topo">Funda</span>
       </span>
     </div>
 
-    <!-- Navegação Superior -->
+    <!-- Abas -->
     <div class="max-w-md mx-auto px-4 pb-2.5 flex gap-2">
-      <button onclick="mudarTela('vitrine')" id="nav-vitrine" class="flex-1 py-2 rounded-xl font-bold text-xs bg-white text-emerald-700 shadow-sm transition">
+      <button onclick="mudarTela('vitrine')" id="nav-vitrine" class="flex-1 py-2 rounded-xl font-bold text-xs bg-white text-green-700 shadow-sm">
         🛍️ Vitrine
       </button>
-      <button onclick="mudarTela('publicar')" id="nav-publicar" class="flex-1 py-2 rounded-xl font-bold text-xs bg-emerald-700 text-white transition">
+      <button onclick="mudarTela('publicar')" id="nav-publicar" class="flex-1 py-2 rounded-xl font-bold text-xs bg-green-700 text-white">
         ➕ Publicar Artigo
       </button>
-      <button onclick="mudarTela('pedidos')" id="nav-pedidos" class="flex-1 py-2 rounded-xl font-bold text-xs bg-emerald-700 text-white transition">
+      <button onclick="mudarTela('pedidos')" id="nav-pedidos" class="flex-1 py-2 rounded-xl font-bold text-xs bg-green-700 text-white">
         🔐 Pedidos / PIN
       </button>
     </div>
@@ -45,10 +42,9 @@
 
   <!-- TELA 1: VITRINE -->
   <section id="tela-vitrine" class="max-w-md mx-auto px-4 pt-3 space-y-3">
-    <!-- Seletor de Zona -->
     <div class="bg-white p-3 rounded-xl border border-gray-200 flex items-center justify-between text-xs shadow-sm">
       <span class="text-gray-600 font-medium">A tua zona atual:</span>
-      <select id="seletor-zona" onchange="mudarZona(this.value)" class="font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg outline-none">
+      <select id="seletor-zona" onchange="mudarZona(this.value)" class="font-bold text-green-700 bg-green-50 px-3 py-1.5 rounded-lg outline-none">
         <option value="Funda">Funda</option>
         <option value="Sequele">Centralidade do Sequele</option>
         <option value="Cacuaco">Cacuaco Vila</option>
@@ -56,30 +52,28 @@
       </select>
     </div>
 
-    <!-- Dica Sacola -->
-    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-900">
+    <div class="bg-green-50 border border-green-200 rounded-xl p-3 text-xs text-green-900">
       <strong>💡 Dica:</strong> Junta várias peças do mesmo vendedor na <strong>Sacola</strong> para pagar uma única entrega, ou escolhe <strong>Levantar na Zona do Vendedor (0 Kz)</strong>.
     </div>
 
-    <!-- Lista de Produtos -->
     <div id="lista-produtos" class="space-y-3"></div>
   </section>
 
-  <!-- TELA 2: PUBLICAR ARTIGO (Cálculo automático da comissão por cima) -->
+  <!-- TELA 2: PUBLICAR ARTIGO -->
   <section id="tela-publicar" class="hidden max-w-md mx-auto px-4 pt-4">
     <div class="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm space-y-3">
       <h2 class="font-extrabold text-base text-gray-900">Cadastrar Novo Artigo</h2>
-      <p class="text-xs text-gray-500">Digita o valor que o vendedor quer receber limpo. O sistema calcula a taxa de proteção automaticamente.</p>
+      <p class="text-xs text-gray-500">Digita o valor que o vendedor quer receber limpo. O sistema calcula a taxa automaticamente.</p>
 
       <div>
         <label class="block text-xs font-bold text-gray-700 mb-1">Nome do Vendedor (Indicado)</label>
-        <input id="inp-vendedor" type="text" placeholder="Ex: Maria João" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-emerald-500" />
+        <input id="inp-vendedor" type="text" placeholder="Ex: Maria João" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm" />
       </div>
 
       <div class="grid grid-cols-2 gap-2">
         <div>
           <label class="block text-xs font-bold text-gray-700 mb-1">Bairro / Zona</label>
-          <select id="inp-zona" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm bg-white outline-none">
+          <select id="inp-zona" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm bg-white">
             <option value="Funda">Funda</option>
             <option value="Sequele">Sequele</option>
             <option value="Cacuaco">Cacuaco</option>
@@ -88,11 +82,10 @@
         </div>
         <div>
           <label class="block text-xs font-bold text-gray-700 mb-1">Valor do Vendedor (Kz)</label>
-          <input id="inp-preco" type="number" oninput="simularComissao()" placeholder="Ex: 3000" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-emerald-500" />
+          <input id="inp-preco" type="number" oninput="simularComissao()" placeholder="Ex: 3000" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm" />
         </div>
       </div>
 
-      <!-- Simulador Transparente de Ganho -->
       <div class="bg-gray-50 border border-gray-200 rounded-xl p-3 text-xs space-y-1">
         <div class="flex justify-between">
           <span class="text-gray-500">Vendedor recebe limpo:</span>
@@ -100,30 +93,30 @@
         </div>
         <div class="flex justify-between">
           <span class="text-gray-500">Taxa de Proteção App (15%):</span>
-          <span class="font-bold text-emerald-600" id="sim-taxa">0 Kz</span>
+          <span class="font-bold text-green-600" id="sim-taxa">0 Kz</span>
         </div>
         <div class="flex justify-between pt-1 border-t border-gray-200">
           <span class="font-bold text-gray-700">Preço final na Vitrine:</span>
-          <span class="font-extrabold text-emerald-700" id="sim-final">0 Kz</span>
+          <span class="font-extrabold text-green-700" id="sim-final">0 Kz</span>
         </div>
       </div>
 
       <div>
         <label class="block text-xs font-bold text-gray-700 mb-1">Título do Produto</label>
-        <input id="inp-titulo" type="text" placeholder="Ex: Calça Jeans Cintura Alta Tam. 38" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-emerald-500" />
+        <input id="inp-titulo" type="text" placeholder="Ex: Calça Jeans Cintura Alta Tam. 38" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm" />
       </div>
 
       <div>
         <label class="block text-xs font-bold text-gray-700 mb-1">Ponto de Referência Seguro</label>
-        <input id="inp-ponto" type="text" placeholder="Ex: Bomba da Pumangol da Funda" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-emerald-500" />
+        <input id="inp-ponto" type="text" placeholder="Ex: Bomba da Pumangol da Funda" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm" />
       </div>
 
       <div>
         <label class="block text-xs font-bold text-gray-700 mb-1">Detalhes / Estado</label>
-        <input id="inp-detalhe" type="text" placeholder="Ex: Pouco uso, sem defeitos" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-emerald-500" />
+        <input id="inp-detalhe" type="text" placeholder="Ex: Pouco uso, sem defeitos" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm" />
       </div>
 
-      <button onclick="publicarProduto()" class="w-full bg-emerald-600 active:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm shadow-sm">
+      <button onclick="publicarProduto()" class="w-full bg-green-600 text-white font-bold py-3 rounded-xl text-sm shadow-sm">
         ✔ Publicar com Selo Verificado
       </button>
     </div>
@@ -134,9 +127,9 @@
     <div id="lista-pedidos" class="space-y-3"></div>
   </section>
 
-  <!-- MODAL DE CHECKOUT (PayPay / KWiK + SMS / WhatsApp) -->
-  <div id="modal-checkout" class="hidden fixed inset-0 bg-black/60 z-40 flex items-end justify-center">
-    <div class="bg-white w-full max-w-md rounded-t-3xl p-5 space-y-3 max-h-[90vh] overflow-y-auto">
+  <!-- MODAL DE CHECKOUT -->
+  <div id="modal-checkout" class="hidden fixed inset-0 bg-black bg-opacity-60 z-40 flex items-end justify-center">
+    <div class="bg-white w-full max-w-md rounded-t-3xl p-5 space-y-3">
       <div class="flex justify-between items-center">
         <h3 class="font-extrabold text-base text-gray-900">Finalizar Compra Protegida</h3>
         <button onclick="fecharCheckout()" class="text-gray-400 font-bold text-lg px-2">✕</button>
@@ -144,42 +137,39 @@
 
       <p class="text-xs text-gray-600" id="chk-info-vendedor"></p>
 
-      <!-- Escolha da Entrega -->
       <div class="space-y-2 text-xs">
         <label class="block font-bold text-gray-700">Como queres receber?</label>
-        <label class="flex items-center justify-between p-3 border rounded-xl cursor-pointer bg-gray-50">
+        <label class="flex items-center justify-between p-3 border rounded-xl bg-gray-50">
           <div>
             <input type="radio" name="tipo-entrega" value="levantar" checked onchange="atualizarTotalCheckout()" />
             <span class="font-bold ml-1">Levantar na Zona do Vendedor</span>
-            <p class="text-[11px] text-gray-500 ml-5">Tu vais buscar no ponto seguro combinado</p>
+            <p class="text-xs text-gray-500 ml-5">Tu vais buscar no ponto seguro</p>
           </div>
-          <span class="font-extrabold text-emerald-700">0 Kz</span>
+          <span class="font-extrabold text-green-700">0 Kz</span>
         </label>
 
-        <label class="flex items-center justify-between p-3 border rounded-xl cursor-pointer bg-gray-50">
+        <label class="flex items-center justify-between p-3 border rounded-xl bg-gray-50">
           <div>
             <input type="radio" name="tipo-entrega" value="moto" onchange="atualizarTotalCheckout()" />
             <span class="font-bold ml-1">Motoqueiro Parceiro Local</span>
-            <p class="text-[11px] text-gray-500 ml-5" id="chk-desc-moto">Entrega rápida na tua porta</p>
+            <p class="text-xs text-gray-500 ml-5" id="chk-desc-moto">Entrega na tua porta</p>
           </div>
-          <span class="font-extrabold text-emerald-700" id="chk-valor-moto">500 Kz</span>
+          <span class="font-extrabold text-green-700" id="chk-valor-moto">500 Kz</span>
         </label>
       </div>
 
-      <!-- Dados PayPay / KWiK -->
-      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs space-y-1">
-        <p class="font-bold text-emerald-900">💳 Pagamento sem taxas via PayPay AO / KWiK:</p>
-        <p class="text-emerald-800">Transfere o total abaixo para o número: <strong>923 000 000</strong> (Mercado Aberto)</p>
-        <p class="text-lg font-extrabold text-emerald-700 pt-1" id="chk-total-pagar">0 Kz</p>
+      <div class="bg-green-50 border border-green-200 rounded-xl p-3 text-xs space-y-1">
+        <p class="font-bold text-green-900">💳 Pagamento sem taxas via PayPay AO / KWiK:</p>
+        <p class="text-green-800">Transfere o total abaixo para: <strong>923 000 000</strong> (Mercado Aberto)</p>
+        <p class="text-lg font-extrabold text-green-700 pt-1" id="chk-total-pagar">0 Kz</p>
       </div>
 
-      <!-- Botões de Confirmação Offline/Online -->
       <div class="space-y-2 pt-1">
-        <button onclick="confirmarPedido('whatsapp')" class="w-full bg-emerald-600 active:bg-emerald-700 text-white font-bold py-3 rounded-xl text-xs">
-          📲 Já Paguei — Enviar Comprovativo no WhatsApp + Gerar PIN
+        <button onclick="confirmarPedido('whatsapp')" class="w-full bg-green-600 text-white font-bold py-3 rounded-xl text-xs">
+          📲 Já Paguei — Enviar Comprovativo no WhatsApp + PIN
         </button>
-        <button onclick="confirmarPedido('sms')" class="w-full bg-gray-900 active:bg-gray-800 text-white font-bold py-3 rounded-xl text-xs">
-          ✉️ Sem Internet? Avisar por SMS Normal + Gerar PIN
+        <button onclick="confirmarPedido('sms')" class="w-full bg-gray-900 text-white font-bold py-3 rounded-xl text-xs">
+          ✉️ Sem Internet? Avisar por SMS Normal + PIN
         </button>
       </div>
     </div>
@@ -187,258 +177,20 @@
 
   <!-- Barra Flutuante da Sacola -->
   <div id="barra-sacola" class="hidden fixed bottom-4 left-0 right-0 z-20 px-4">
+    <div class="max-w-md mx-auto bg-gray-900 text-white p-3.5 rounded-2xl shadow-xl flex items-center justify-between">
+      <div>
+        <p class="text-xs text-green-400 font-semibold" id="sacola-vendedor">Sacola</p>
+        <p class="font-bold text-sm" id="sacola-resumo">0 peças • 0 Kz</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="limparSacola()" class="text-xs text-gray-400 px-2 py-2">Limpar</button>
+        <button onclick="abrirCheckout()" class="bg-green-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl">
+          Comprar →
+        </button>
+      </div>
+    </div>
+  </div>
 
-    Sacola
-0 peças • 0 Kz
-Limpar
-
-Comprar →
-
-
-
-// Troca este número pelo teu número real de WhatsApp / SMS (com 244 na frente)
-const TELEFONE_ADMIN = "244923000000";
-const TAXA_APP = 0.15; // 15% somado por cima do valor do vendedor
-const TABELA_ROTAS = {
-"Funda-Funda": { km: 1.5, taxa: 500 },
-"Funda-Sequele": { km: 6.5, taxa: 800 },
-"Funda-Cacuaco": { km: 11.0, taxa: 1000 },
-"Funda-Panguila": { km: 15.0, taxa: 1500 },
-"Sequele-Sequele": { km: 1.5, taxa: 500 },
-"Sequele-Cacuaco": { km: 7.0, taxa: 800 },
-"Sequele-Panguila": { km: 12.0, taxa: 1200 },
-"Cacuaco-Cacuaco": { km: 1.5, taxa: 500 },
-"Cacuaco-Panguila": { km: 6.0, taxa: 800 },
-"Panguila-Panguila": { km: 1.5, taxa: 500 }
-};
-let produtos = JSON.parse(localStorage.getItem("ma_produtos")) || [
-{
-id: 1, titulo: "Lote 2 T-Shirts Algodão (Tam. M)", precoVendedor: 3000,
-vendedor: "Maria João", zona: "Funda", ponto: "Bomba da Pumangol da Funda",
-detalhe: "Sem manchas, pouco uso • Junta com outras peças dela"
-},
-{
-id: 2, titulo: "Calça Jeans Cintura Alta (Tam. 38)", precoVendedor: 3500,
-vendedor: "Maria João", zona: "Funda", ponto: "Bomba da Pumangol da Funda",
-detalhe: "Mesma vendedora — 1 única entrega para tudo!"
-},
-{
-id: 3, titulo: "Ténis Nike Air Force Branco (42)", precoVendedor: 10000,
-vendedor: "Carlos Manuel", zona: "Sequele", ponto: "Paragem Principal Bloco 4",
-detalhe: "Original usado, sola limpa e conservada"
-}
-];
-let pedidos = JSON.parse(localStorage.getItem("ma_pedidos")) || [];
-let zonaComprador = "Funda";
-let sacola = [];
-function verificarHorario() {
-const hora = new Date().getHours();
-const el = document.getElementById("status-horario");
-if (hora >= 8 && hora < 19) {
-el.innerText = "🟢 Entregas Ativas hoje (08h–19h)";
-} else {
-el.innerText = "🌙 Fora de hora • Entregas amanhã às 08h";
-}
-}
-function precoFinalVitrine(precoVendedor) {
-return Math.round(precoVendedor * (1 + TAXA_APP));
-}
-function formatarKz(valor) {
-return valor.toLocaleString("pt-AO") + " Kz";
-}
-function obterRota(z1, z2) {
-return TABELA_ROTAS[${z1}-${z2}] || TABELA_ROTAS[${z2}-${z1}] || { km: 5.0, taxa: 800 };
-}
-function mudarTela(tela) {
-["vitrine", "publicar", "pedidos"].forEach(t => {
-document.getElementById(tela-${t}).classList.add("hidden");
-document.getElementById(nav-${t}).className = "flex-1 py-2 rounded-xl font-bold text-xs bg-emerald-700 text-white transition";
-});
-document.getElementById(tela-${tela}).classList.remove("hidden");
-document.getElementById(nav-${tela}).className = "flex-1 py-2 rounded-xl font-bold text-xs bg-white text-emerald-700 shadow-sm transition";
-if (tela === "pedidos") renderizarPedidos();
-}
-function mudarZona(novaZona) {
-zonaComprador = novaZona;
-document.getElementById("zona-topo").innerText = novaZona;
-renderizarProdutos();
-}
-function simularComissao() {
-const base = Number(document.getElementById("inp-preco").value) || 0;
-const final = precoFinalVitrine(base);
-const taxa = final - base;
-document.getElementById("sim-vendedor").innerText = formatarKz(base);
-document.getElementById("sim-taxa").innerText = formatarKz(taxa);
-document.getElementById("sim-final").innerText = formatarKz(final);
-}
-function publicarProduto() {
-const vendedor = document.getElementById("inp-vendedor").value.trim();
-const zona = document.getElementById("inp-zona").value;
-const precoVendedor = Number(document.getElementById("inp-preco").value);
-const titulo = document.getElementById("inp-titulo").value.trim();
-const ponto = document.getElementById("inp-ponto").value.trim();
-const detalhe = document.getElementById("inp-detalhe").value.trim() || "Verificado localmente";
-if (!vendedor || !precoVendedor || !titulo || !ponto) {
-alert("Preenche o nome do vendedor, preço, título e ponto de referência.");
-return;
-}
-produtos.unshift({
-id: Date.now(),
-titulo,
-precoVendedor,
-vendedor,
-zona,
-ponto,
-detalhe
-});
-localStorage.setItem("ma_produtos", JSON.stringify(produtos));
-alert("Artigo publicado na vitrine com Selo Verificado!");
-mudarTela("vitrine");
-renderizarProdutos();
-}
-function adicionarSacola(id) {
-const item = produtos.find(p => p.id === id);
-if (sacola.length > 0 && sacola[0].vendedor !== item.vendedor) {
-if (!confirm(A sacola tem peças de ${sacola[0].vendedor}. Queres limpar para juntar peças de ${item.vendedor}?)) return;
-sacola = [];
-}
-sacola.push(item);
-atualizarBarraSacola();
-}
-function limparSacola() {
-sacola = [];
-atualizarBarraSacola();
-}
-function atualizarBarraSacola() {
-const barra = document.getElementById("barra-sacola");
-if (sacola.length === 0) {
-barra.classList.add("hidden");
-return;
-}
-barra.classList.remove("hidden");
-const total = sacola.reduce((acc, p) => acc + precoFinalVitrine(p.precoVendedor), 0);
-document.getElementById("sacola-vendedor").innerText = Sacola de ${sacola[0].vendedor} (${sacola[0].zona});
-document.getElementById("sacola-resumo").innerText = ${sacola.length} ${sacola.length === 1 ? "peça" : "peças"} • ${formatarKz(total)};
-}
-function abrirCheckout() {
-const v = sacola[0];
-const rota = obterRota(zonaComprador, v.zona);
-document.getElementById("chk-info-vendedor").innerText = Vendedor: ${v.vendedor} • ${v.zona} (~${rota.km} km de ti) • Ref: ${v.ponto};
-document.getElementById("chk-valor-moto").innerText = formatarKz(rota.taxa);
-document.getElementById("chk-desc-moto").innerText = ${v.zona} → ${zonaComprador} (~${rota.km} km);
-atualizarTotalCheckout();
-document.getElementById("modal-checkout").classList.remove("hidden");
-}
-function fecharCheckout() {
-document.getElementById("modal-checkout").classList.add("hidden");
-}
-function atualizarTotalCheckout() {
-const v = sacola[0];
-const rota = obterRota(zonaComprador, v.zona);
-const tipo = document.querySelector('input[name="tipo-entrega"]:checked').value;
-const totalProdutos = sacola.reduce((acc, p) => acc + precoFinalVitrine(p.precoVendedor), 0);
-const taxaEntrega = tipo === "moto" ? rota.taxa : 0;
-document.getElementById("chk-total-pagar").innerText = formatarKz(totalProdutos + taxaEntrega);
-}
-function confirmarPedido(canal) {
-const v = sacola[0];
-const rota = obterRota(zonaComprador, v.zona);
-const tipo = document.querySelector('input[name="tipo-entrega"]:checked').value;
-const totalProdutos = sacola.reduce((acc, p) => acc + precoFinalVitrine(p.precoVendedor), 0);
-const taxaEntrega = tipo === "moto" ? rota.taxa : 0;
-const totalFinal = totalProdutos + taxaEntrega;
-const pin = Math.floor(1000 + Math.random() * 9000);
-const itensTexto = sacola.map(i => i.titulo).join(", ");
-const novoPedido = {
-id: Date.now(),
-vendedor: v.vendedor,
-zonaVendedor: v.zona,
-zonaComprador,
-itens: itensTexto,
-total: totalFinal,
-entrega: tipo === "moto" ? Motoqueiro (${formatarKz(taxaEntrega)}) : "Levantar na Zona (0 Kz)",
-pin,
-concluido: false
-};
-pedidos.unshift(novoPedido);
-localStorage.setItem("ma_pedidos", JSON.stringify(pedidos));
-const msg = encodeURIComponent(
-NOVO PEDIDO - MERCADO ABERTO\n +
-Itens: ${itensTexto}\n +
-Vendedor: ${v.vendedor} (${v.zona})\n +
-Entrega: ${novoPedido.entrega} para ${zonaComprador}\n +
-Total Pago (PayPay/KWiK): ${formatarKz(totalFinal)}\n +
-PIN de Entrega: ${pin}
-);
-limparSacola();
-fecharCheckout();
-mudarTela("pedidos");
-if (canal === "whatsapp") {
-window.open(https://wa.me{TELEFONE_ADMIN}?text=${msg}, "_blank");
-} else {
-window.location.href = sms:+${TELEFONE_ADMIN}?body=${msg};
-}
-}
-function confirmarPIN(id) {
-const pedido = pedidos.find(p => p.id === id);
-const digitado = prompt(Digita o código PIN de 4 dígitos do comprador para libertar o dinheiro para ${pedido.vendedor}:);
-if (Number(digitado) === pedido.pin) {
-pedido.concluido = true;
-localStorage.setItem("ma_pedidos", JSON.stringify(pedidos));
-alert("✔ PIN Confirmado! Já podes transferir o valor limpo ao vendedor via PayPay AO (0 Kz de taxa).");
-renderizarPedidos();
-} else if (digitado !== null) {
-alert("❌ Código PIN incorreto! Pede o código correto ao comprador na entrega.");
-}
-}
-function renderizarProdutos() {
-const container = document.getElementById("lista-produtos");
-container.innerHTML = produtos.map(p => {
-const rota = obterRota(zonaComprador, p.zona);
-const final = precoFinalVitrine(p.precoVendedor);
-const mesmoBairro = zonaComprador === p.zona;
-const seloZona = mesmoBairro
-? <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">🟢 Mesmo bairro — ${p.zona} (~${rota.km} km)</span>
-: <span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">📍 ${p.zona} (~${rota.km} km • Moto: ${formatarKz(rota.taxa)})</span>;
-return `
-
-
-${seloZona}
-✔ Verificado na Zona
-
-${p.titulo}
-${p.detalhe}
-Ref: \({p.ponto} • Vendedor: <strong>\){p.vendedor}
-${formatarKz(final)}
-
-+ Juntar na Sacola
-
-
-
-`;
-}).join("");
-}
-function renderizarPedidos() {
-const container = document.getElementById("lista-pedidos");
-if (pedidos.length === 0) {
-container.innerHTML = <div class="bg-white p-6 rounded-2xl text-center text-xs text-gray-500 border border-gray-200">Ainda não tens pedidos feitos. Escolhe uma peça na Vitrine para testar!</div>;
-return;
-}
-container.innerHTML = pedidos.map(ped => `
-
-
-
-${ped.concluido ? '✅ Entregue e Pago' : '⏳ Dinheiro Congelado em Garantia'}
-
-${formatarKz(ped.total)}
-${ped.itens}
-Vendedor: \({ped.vendedor} (\){ped.zonaVendedor}) • ${ped.entrega}
-Código PIN do Comprador:
-${ped.pin}
-
-${!ped.concluido ? <button onclick="confirmarPIN(${ped.id})" class="w-full bg-emerald-600 text-white font-bold text-xs py-2.5 rounded-xl">Confirmar Entrega com PIN</button> : ''}
-
-`).join("");
-}
-verificarHorario();
-renderizarProdutos();
+  <script src="app.js"></script>
+</body>
+</html>
