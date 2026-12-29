@@ -1,0 +1,203 @@
+/* Reset e Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #f9fafb;
+  color: #1f2937;
+  padding-bottom: 7rem;
+  user-select: none;
+  line-height: 1.4;
+}
+
+.max-w-md {
+  max-width: 28rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Utilitários de Espaçamento e Flex */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 0.5rem; }
+.gap-2\.5 { gap: 0.625rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.pb-2\.5 { padding-bottom: 0.625rem; }
+.p-3\.5 { padding: 0.875rem; }
+.pt-1 { padding-top: 0.25rem; }
+.space-y-2 > * + * { margin-top: 0.5rem; }
+.hidden { display: none !important; }
+
+/* Cabeçalho Verde */
+header {
+  background-color: #059669;
+  color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+header .w-9 {
+  background-color: #ffffff;
+  color: #059669;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+header h1 {
+  font-weight: 800;
+  font-size: 1.125rem;
+}
+
+#status-horario {
+  font-size: 0.75rem;
+  color: #d1fae5;
+}
+
+#zona-topo {
+  font-weight: 600;
+}
+
+header span.bg-green-700 {
+  background-color: #047857;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+}
+
+/* Botões das Abas no Cabeçalho */
+header button {
+  flex: 1;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border: none;
+  padding: 0.5rem 0.4rem;
+  border-radius: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+header button.ativo,
+header button:active {
+  background-color: #ffffff;
+  color: #059669;
+}
+
+/* Conteúdo Principal, Cartões e Formulários */
+main, section {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h2, h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: #111827;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.6rem;
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.75rem;
+  background-color: #ffffff;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Caixas de Destaque Verde (Pagamento e Dicas) */
+.bg-green-50 {
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 0.75rem;
+  padding: 0.85rem;
+  margin: 0.75rem 0;
+}
+
+.text-green-900 { color: #064e3b; font-weight: 700; }
+.text-green-800 { color: #065f46; font-size: 0.85rem; margin-top: 0.25rem; }
+.text-green-700 { color: #047857; font-size: 1.125rem; font-weight: 800; }
+
+/* Botões de Ação */
+button.w-full {
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  background-color: #059669;
+  color: #ffffff;
+}
+
+button[onclick*="sms"] {
+  background-color: #374151;
+  color: #ffffff;
+}
+
+/* Barra Flutuante da Sacola */
+#barra-sacola {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 40;
+}
+
+#barra-sacola > div {
+  background-color: #111827;
+  color: #ffffff;
+  padding: 0.875rem;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.25);
+}
+
+#barra-sacola button[onclick*="abrirCheckout"] {
+  background-color: #10b981;
+  color: #ffffff;
+  border: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.6rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#barra-sacola button[onclick*="limparSacola"] {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
