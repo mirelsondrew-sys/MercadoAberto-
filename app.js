@@ -247,7 +247,6 @@ function renderizarPedidos() {
     container.innerHTML = `<div class="bg-white p-6 rounded-2xl text-center text-xs text-gray-500 border border-gray-200">Ainda não tens pedidos feitos. Escolhe uma peça na Vitrine para testar!</div>`;
     return;
   }
-  
 container.innerHTML = pedidos.map(ped => `
 
 
@@ -255,6 +254,7 @@ container.innerHTML = pedidos.map(ped => `
 ${ped.concluido ? '✅ Entregue e Pago' : '⏳ Dinheiro Congelado'}
 
 ${formatarKz(ped.total)}
+
 ${ped.itens}
 Vendedor: \({ped.vendedor} (\){ped.zonaVendedor}) • ${ped.entrega}
 PIN do Comprador:
