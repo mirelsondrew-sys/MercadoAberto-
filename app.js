@@ -16,18 +16,30 @@ const TABELA_ROTAS = {
 
 let produtos = JSON.parse(localStorage.getItem("ma_produtos")) || [
   {
-    id: 1, titulo: "Lote 2 T-Shirts Algodão (Tam. M)", precoVendedor: 3000,
-    vendedor: "Maria João", zona: "Funda", ponto: "Bomba da Pumangol da Funda",
+    id: 1,
+    titulo: "Lote 2 T-Shirts Algodão (Tam. M)",
+    precoVendedor: 3000,
+    vendedor: "Maria João",
+    zona: "Funda",
+    ponto: "Bomba da Pumangol da Funda",
     detalhe: "Sem manchas, pouco uso • Junta com outras peças dela"
   },
   {
-    id: 2, titulo: "Calça Jeans Cintura Alta (Tam. 38)", precoVendedor: 3500,
-    vendedor: "Maria João", zona: "Funda", ponto: "Bomba da Pumangol da Funda",
+    id: 2,
+    titulo: "Calça Jeans Cintura Alta (Tam. 38)",
+    precoVendedor: 3500,
+    vendedor: "Maria João",
+    zona: "Funda",
+    ponto: "Bomba da Pumangol da Funda",
     detalhe: "Mesma vendedora — 1 única entrega para tudo!"
   },
   {
-    id: 3, titulo: "Ténis Nike Air Force Branco (42)", precoVendedor: 10000,
-    vendedor: "Carlos Manuel", zona: "Sequele", ponto: "Paragem Principal Bloco 4",
+    id: 3,
+    titulo: "Ténis Nike Air Force Branco (42)",
+    precoVendedor: 10000,
+    vendedor: "Carlos Manuel",
+    zona: "Sequele",
+    ponto: "Paragem Principal Bloco 4",
     detalhe: "Original usado, sola limpa e conservada"
   }
 ];
@@ -39,6 +51,7 @@ let sacola = [];
 function verificarHorario() {
   const hora = new Date().getHours();
   const el = document.getElementById("status-horario");
+  if (!el) return;
   if (hora >= 8 && hora < 19) {
     el.innerText = "🟢 Entregas Ativas hoje (08h–19h)";
   } else {
@@ -51,7 +64,7 @@ function precoFinalVitrine(precoVendedor) {
 }
 
 function formatarKz(valor) {
-  return valor.toLocaleString("pt-AO") + " Kz";
+  return Number(valor).toLocaleString("pt-AO") + " Kz";
 }
 
 function obterRota(z1, z2) {
@@ -131,6 +144,7 @@ function atualizarBarraSacola() {
 }
 
 function abrirCheckout() {
+  if (sacola.length === 0) return;
   const v = sacola[0];
   const rota = obterRota(zonaComprador, v.zona);
   document.getElementById("chk-info-vendedor").innerText = `Vendedor: ${v.vendedor} • ${v.zona} (~${rota.km} km) • Ref: ${v.ponto}`;
@@ -145,6 +159,7 @@ function fecharCheckout() {
 }
 
 function atualizarTotalCheckout() {
+  if (sacola.length === 0) return;
   const v = sacola[0];
   const rota = obterRota(zonaComprador, v.zona);
   const tipo = document.querySelector('input[name="tipo-entrega"]:checked').value;
@@ -154,6 +169,7 @@ function atualizarTotalCheckout() {
 }
 
 function confirmarPedido(canal) {
+  if (sacola.length === 0) return;
   const v = sacola[0];
   const rota = obterRota(zonaComprador, v.zona);
   const tipo = document.querySelector('input[name="tipo-entrega"]:checked').value;
@@ -244,25 +260,10 @@ function renderizarProdutos() {
 function renderizarPedidos() {
   const container = document.getElementById("lista-pedidos");
   if (pedidos.length === 0) {
-    container.innerHTML = `<div class="bg-white p-6 rounded-2xl text-center text-xs text-gray-500 border border-gray-200">Ainda não tens pedidos feitos. Escolhe uma peça na Vitrine para testar!</div>`;
-    return;
-  }
-container.innerHTML = pedidos.map(ped => `
-
-
-
-${ped.concluido ? '✅ Entregue e Pago' : '⏳ Dinheiro Congelado'}
-
-${formatarKz(ped.total)}
-
-${ped.itens}
-Vendedor: \({ped.vendedor} (\){ped.zonaVendedor}) • ${ped.entrega}
-PIN do Comprador:
-${ped.pin}
-
-${!ped.concluido ? <button onclick="confirmarPIN(${ped.id})" class="w-full bg-green-600 text-white font-bold text-xs py-2.5 rounded-xl">Confirmar Entrega com PIN</button> : ''}
-
-`).join("");
+container.innerHTML = <div class="bg-white p-6 rounded-2xl text-center text-xs text-gray-500 border border-gray-200">Ainda não tens pedidos feitos. Escolhe uma peça na Vitrine para testar!</div>;
+return;
+}
+container.innerHTML = pedidos.map(ped => <div class="bg-white rounded-2xl border border-gray-200 p-3.5 shadow-sm space-y-2"> <div class="flex items-center justify-between"> <span class="text-xs font-bold ${ped.concluido ? 'text-green-700' : 'text-yellow-800'}"> ${ped.concluido ? '✅ Entregue e Pago' : '⏳ Dinheiro Congelado'} </span> <span class="font-extrabold text-green-700 text-sm">${formatarKz(ped.total)}</span> </div> <div class="font-bold text-sm text-gray-900">${ped.itens}</div> <div class="text-xs text-gray-500">Vendedor: ${ped.vendedor} (${ped.zonaVendedor}) • ${ped.entrega}</div> <div class="pin-destaque"> <div class="text-xs text-yellow-800 font-semibold">PIN do Comprador:</div> <div class="pin-codigo">${ped.pin}</div> </div> ${!ped.concluido ?Confirmar Entrega com PIN: ''} </div>).join("");
 }
 verificarHorario();
 renderizarProdutos();
