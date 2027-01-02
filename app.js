@@ -229,46 +229,111 @@ function confirmarPIN(id) {
 
 function renderizarProdutos() {
   const container = document.getElementById("lista-produtos");
-  container.innerHTML = produtos.map(p => {
+  container.innerHTML = "";
+
+  produtos.forEach(p => {
     const rota = obterRota(zonaComprador, p.zona);
     const final = precoFinalVitrine(p.precoVendedor);
     const mesmoBairro = zonaComprador === p.zona;
-    const seloZona = mesmoBairro
-      ? `<span class="bg-green-100 text-green-800 text-xs font-bold px-2.5 py-0.5 rounded-full">🟢 Mesmo bairro — ${p.zona} (~${rota.km} km)</span>`
-      : `<span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-2.5 py-0.5 rounded-full">📍 ${p.zona} (~${rota.km} km • Moto: ${formatarKz(rota.taxa)})</span>`;
 
-    return `
-      <div class="bg-white rounded-2xl border border-gray-200 p-3.5 shadow-sm">
-        <div class="flex flex-wrap gap-1.5 items-center mb-1.5">
-          ${seloZona}
-          <span class="bg-gray-100 text-gray-700 text-xs font-bold px-2 py-0.5 rounded-full">✔ Verificado</span>
-        </div>
-        <h2 class="font-bold text-sm text-gray-900">${p.titulo}</h2>
-        <p class="text-xs text-gray-500 mt-1">${p.detalhe}</p>
-        <p class="text-xs text-gray-400 mt-1">Ref: ${p.ponto} • Vendedor: <strong>${p.vendedor}</strong></p>
-        <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-gray-100">
-          <span class="font-extrabold text-green-700 text-base">${formatarKz(final)}</span>
-          <button onclick="adicionarSacola(${p.id})" class="bg-green-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
-            + Juntar na Sacola
-          </button>
-        </div>
-      </div>
-    `;
-  }).join("");
+    const card = document.createElement("div");
+    card.className = "bg-white rounded-2xl border border-gray-200 p-3.5 shadow-sm";
+
+    const badges = document.createElement("div");
+    badges.className = "flex flex-wrap gap-1.5 items-center mb-1.5";
+
+    const seloZona = document.createElement("span");
+    if (mesmoBairro) {
+      seloZona.className = "bg-green-100 text-green-800 text-xs font-bold px-2.5 py-0.5 rounded-full";
+      seloZona.innerText = `🟢 Mesmo bairro — ${p.zona} (~${rota.km} km)`;
+    } else {
+      seloZona.className = "bg-yellow-100 text-yellow-800 text-xs font-bold px-2.5 py-0.5 rounded-full";
+      seloZona.innerText = `📍 ${p.zona} (~${rota.km} km • Moto: ${formatarKz(rota.taxa)})`;
+    }
+
+    const seloVerif = document.createElement("span");
+    seloVerif.className = "bg-gray-100 text-gray-700 text-xs font-bold px-2 py-0.5 rounded-full";
+    seloVerif.innerText = "✔ Verificado";
+
+    badges.appendChild(seloZona);
+    badges.appendChild(seloVerif);
+
+    const titulo = document.createElement("h2");
+    titulo.className = "font-bold text-sm text-gray-900";
+    titulo.innerText = p.titulo;
+
+    const detalhe = document.createElement("p");
+    detalhe.className = "text-xs text-gray-500 mt-1";
+    detalhe.innerText = p.detalhe;
+
+    const ref = document.createElement("p");
+    ref.className = "text-xs text-gray-400 mt-1";
+    ref.innerHTML = `Ref: ${p.ponto} • Vendedor: <strong>${p.vendedor}</strong>`;
+
+    const rodape = document.createElement("div");
+rodape.className = "flex items-center justify-between mt-3 pt-2.5 border-t border-gray-100";
+const preco = document.createElement("span");
+preco.className = "font-extrabold text-green-700 text-base";
+preco.innerText = formatarKz(final);
+const btn = document.createElement("button");
+btn.className = "bg-green-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl";
+btn.innerText = "+ Juntar na Sacola";
+btn.onclick = () => adicionarSacola(p.id);
+rodape.appendChild(preco);
+rodape.appendChild(btn);
+card.appendChild(badges);
+card.appendChild(titulo);
+card.appendChild(detalhe);
+card.appendChild(ref);
+card.appendChild(rodape);
+container.appendChild(card);
+});
 }
-
 function renderizarPedidos() {
-  const container = document.getElementById("lista-pedidos");
-  if (pedidos.length === 0) {
-container.innerHTML = <div class="bg-white p-6 rounded-2xl text-center text-xs text-gray-500 border border-gray-200">Ainda não tens pedidos feitos. Escolhe uma peça na Vitrine para testar!</div>;
+const container = document.getElementById("lista-pedidos");
+container.innerHTML = "";
+if (pedidos.length === 0) {
+const vazio = document.createElement("div");
+vazio.className = "bg-white p-6 rounded-2xl text-center text-xs text-gray-500 border border-gray-200";
+vazio.innerText = "Ainda não tens pedidos feitos. Escolhe uma peça na Vitrine para testar!";
+container.appendChild(vazio);
 return;
 }
-container.innerHTML = pedidos.map(ped => {
-const botaoPin = !ped.concluido
-? <button onclick="confirmarPIN(${ped.id})" class="w-full bg-green-600 text-white font-bold text-xs py-2.5 rounded-xl">Confirmar Entrega com PIN</button>
-: "";
-return <div class="bg-white rounded-2xl border border-gray-200 p-3.5 shadow-sm space-y-2"> <div class="flex items-center justify-between"> <span class="text-xs font-bold ${ped.concluido ? 'text-green-700' : 'text-yellow-800'}"> ${ped.concluido ? '✅ Entregue e Pago' : '⏳ Dinheiro Congelado'} </span> <span class="font-extrabold text-green-700 text-sm">${formatarKz(ped.total)}</span> </div> <div class="font-bold text-sm text-gray-900">${ped.itens}</div> <div class="text-xs text-gray-500">Vendedor: ${ped.vendedor} (${ped.zonaVendedor}) • ${ped.entrega}</div> <div class="pin-destaque"> <div class="text-xs text-yellow-800 font-semibold">PIN do Comprador:</div> <div class="pin-codigo">${ped.pin}</div> </div> ${botaoPin} </div>;
-}).join("");
+pedidos.forEach(ped => {
+const card = document.createElement("div");
+card.className = "bg-white rounded-2xl border border-gray-200 p-3.5 shadow-sm space-y-2";
+const topo = document.createElement("div");
+topo.className = "flex items-center justify-between";
+const status = document.createElement("span");
+status.className = text-xs font-bold ${ped.concluido ? "text-green-700" : "text-yellow-800"};
+status.innerText = ped.concluido ? "✅ Entregue e Pago" : "⏳ Dinheiro Congelado";
+const total = document.createElement("span");
+total.className = "font-extrabold text-green-700 text-sm";
+total.innerText = formatarKz(ped.total);
+topo.appendChild(status);
+topo.appendChild(total);
+const itens = document.createElement("div");
+itens.className = "font-bold text-sm text-gray-900";
+itens.innerText = ped.itens;
+const info = document.createElement("div");
+info.className = "text-xs text-gray-500";
+info.innerText = Vendedor: ${ped.vendedor} (${ped.zonaVendedor}) • ${ped.entrega};
+const pinBox = document.createElement("div");
+pinBox.className = "pin-destaque";
+pinBox.innerHTML = <div class="text-xs text-yellow-800 font-semibold">PIN do Comprador:</div><div class="pin-codigo">${ped.pin}</div>;
+card.appendChild(topo);
+card.appendChild(itens);
+card.appendChild(info);
+card.appendChild(pinBox);
+if (!ped.concluido) {
+const btnPin = document.createElement("button");
+btnPin.className = "w-full bg-green-600 text-white font-bold text-xs py-2.5 rounded-xl";
+btnPin.innerText = "Confirmar Entrega com PIN";
+btnPin.onclick = () => confirmarPIN(ped.id);
+card.appendChild(btnPin);
+}
+container.appendChild(card);
+});
 }
 verificarHorario();
 renderizarProdutos();
