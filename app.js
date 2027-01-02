@@ -263,7 +263,12 @@ function renderizarPedidos() {
 container.innerHTML = <div class="bg-white p-6 rounded-2xl text-center text-xs text-gray-500 border border-gray-200">Ainda não tens pedidos feitos. Escolhe uma peça na Vitrine para testar!</div>;
 return;
 }
-container.innerHTML = pedidos.map(ped => <div class="bg-white rounded-2xl border border-gray-200 p-3.5 shadow-sm space-y-2"> <div class="flex items-center justify-between"> <span class="text-xs font-bold ${ped.concluido ? 'text-green-700' : 'text-yellow-800'}"> ${ped.concluido ? '✅ Entregue e Pago' : '⏳ Dinheiro Congelado'} </span> <span class="font-extrabold text-green-700 text-sm">${formatarKz(ped.total)}</span> </div> <div class="font-bold text-sm text-gray-900">${ped.itens}</div> <div class="text-xs text-gray-500">Vendedor: ${ped.vendedor} (${ped.zonaVendedor}) • ${ped.entrega}</div> <div class="pin-destaque"> <div class="text-xs text-yellow-800 font-semibold">PIN do Comprador:</div> <div class="pin-codigo">${ped.pin}</div> </div> ${!ped.concluido ?Confirmar Entrega com PIN: ''} </div>).join("");
+container.innerHTML = pedidos.map(ped => {
+const botaoPin = !ped.concluido
+? <button onclick="confirmarPIN(${ped.id})" class="w-full bg-green-600 text-white font-bold text-xs py-2.5 rounded-xl">Confirmar Entrega com PIN</button>
+: "";
+return <div class="bg-white rounded-2xl border border-gray-200 p-3.5 shadow-sm space-y-2"> <div class="flex items-center justify-between"> <span class="text-xs font-bold ${ped.concluido ? 'text-green-700' : 'text-yellow-800'}"> ${ped.concluido ? '✅ Entregue e Pago' : '⏳ Dinheiro Congelado'} </span> <span class="font-extrabold text-green-700 text-sm">${formatarKz(ped.total)}</span> </div> <div class="font-bold text-sm text-gray-900">${ped.itens}</div> <div class="text-xs text-gray-500">Vendedor: ${ped.vendedor} (${ped.zonaVendedor}) • ${ped.entrega}</div> <div class="pin-destaque"> <div class="text-xs text-yellow-800 font-semibold">PIN do Comprador:</div> <div class="pin-codigo">${ped.pin}</div> </div> ${botaoPin} </div>;
+}).join("");
 }
 verificarHorario();
 renderizarProdutos();
